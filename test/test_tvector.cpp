@@ -4,34 +4,51 @@
 
 TEST(TDynamicVector, can_create_vector_with_positive_length)
 {
-  ASSERT_NO_THROW(TDynamicVector<int> v(5));
+	ASSERT_NO_THROW(TDynamicVector<int> v(5));
 }
 
 TEST(TDynamicVector, cant_create_too_large_vector)
 {
-  ASSERT_ANY_THROW(TDynamicVector<int> v(MAX_VECTOR_SIZE + 1));
+	ASSERT_ANY_THROW(TDynamicVector<int> v(MAX_VECTOR_SIZE + 1));
 }
 
 TEST(TDynamicVector, throws_when_create_vector_with_negative_length)
 {
-  ASSERT_ANY_THROW(TDynamicVector<int> v(-5));
+	ASSERT_ANY_THROW(TDynamicVector<int> v(-5));
 }
 
 TEST(TDynamicVector, can_create_copied_vector)
 {
-  TDynamicVector<int> v(10);
+	TDynamicVector<int> v(10);
 
-  ASSERT_NO_THROW(TDynamicVector<int> v1(v));
+	ASSERT_NO_THROW(TDynamicVector<int> v1(v));
 }
 
 TEST(TDynamicVector, copied_vector_is_equal_to_source_one)
 {
-  ADD_FAILURE();
+	TDynamicVector<int> v(10);
+	for (size_t i = 0; i < v.size(); i++){
+		v[i] = i;
+	}
+
+	TDynamicVector<int> v1(v);
+
+	for (size_t i = 0; i < v1.size(); i++) {
+		EXPECT_EQ(v[i], v1[i]);
+	}
 }
 
 TEST(TDynamicVector, copied_vector_has_its_own_memory)
 {
-  ADD_FAILURE();
+	TDynamicVector<int> v(10);
+	for (size_t i = 0; i < v.size(); i++) {
+		v[i] = i;
+	}
+
+	TDynamicVector<int> v1(v);
+	v[0] = 1;
+
+	EXPECT_EQ(0, v1[0]);
 }
 
 TEST(TDynamicVector, can_get_size)
@@ -51,91 +68,163 @@ TEST(TDynamicVector, can_get_size)
 
 TEST(TDynamicVector, throws_when_set_element_with_negative_index)
 {
-  ADD_FAILURE();
+	TDynamicVector<int> v(3);
+	ASSERT_ANY_THROW(v.at(-1) = 10);
 }
 
 TEST(TDynamicVector, throws_when_set_element_with_too_large_index)
 {
-  ADD_FAILURE();
+	TDynamicVector<int> v(3);
+	ASSERT_ANY_THROW(v.at(3) = 10);
 }
 
 TEST(TDynamicVector, can_assign_vector_to_itself)
 {
-  ADD_FAILURE();
+	TDynamicVector<int> v(3);
+	v[0] = 1; v[1] = 2; v[2] = 3;
+	ASSERT_NO_THROW(v = v);
+	EXPECT_EQ(v[0], 1)
 }
 
 TEST(TDynamicVector, can_assign_vectors_of_equal_size)
 {
-  ADD_FAILURE();
+	TDynamicVector<int> v(3), v1(3);
+	v[0] = 1; v[1] = 2; v[2] = 3;
+	v1[0] = 4; v1[1] = 5; v1[2] = 6;
+	v2 = v1;
+	EXPECT_EQ(1, v2[0]);
+	EXPECT_EQ(2, v2[1]);
+	EXPECT_EQ(3, v2[2]);
 }
 
 TEST(TDynamicVector, assign_operator_change_vector_size)
 {
-  ADD_FAILURE();
+	TDynamicVector<int> v1(3), v2(5);
+	v1 = v2;
+	EXPECT(v1.size(), 5)
 }
 
 TEST(TDynamicVector, can_assign_vectors_of_different_size)
 {
-  ADD_FAILURE();
+	TDynamicVector<int> v1(2), v2(5);
+	v1[0] = 1; v1[1] = 2;
+	v2[0] = 10; v2[1] = 20; v2[2] = 30; v2[3] = 40; v2[4] = 50;
+
+	v2 = v1;
+	EXPECT_EQ(2, v2.size());
+	EXPECT_EQ(1, v2[0]);
+	EXPECT_EQ(2, v2[1]);
 }
 
 TEST(TDynamicVector, compare_equal_vectors_return_true)
 {
-  ADD_FAILURE();
+	TDynamicVector<int> v1(3), v2(3);
+	v1[0] = 1; v1[1] = 2; v1[2] = 3;
+	v2[0] = 1; v2[1] = 2; v2[2] = 3;
+	EXPECT_TRUE(v1 == v2);
 }
 
 TEST(TDynamicVector, compare_vector_with_itself_return_true)
 {
-  ADD_FAILURE();
+	TDynamicVector<int> v(3);
+	v[0] = 1; v[1] = 2; v[2] = 3;
+	EXPECT_TRUE(v == v);
 }
 
 TEST(TDynamicVector, vectors_with_different_size_are_not_equal)
 {
-  ADD_FAILURE();
+	TDynamicVector<int> v1(2), v2(3);
+	v1[0] = 1; v1[1] = 2;
+	v2[0] = 1; v2[1] = 2; v2[2] = 3;
+	EXPECT_FALSE(v1 == v2);
 }
 
 TEST(TDynamicVector, can_add_scalar_to_vector)
 {
-  ADD_FAILURE();
+	TDynamicVector<int> v(3);
+	v[0] = 1; v[1] = 2; v[2] = 3;
+	TDynamicVector<int> res(3);
+	res = v + 5;
+	EXPECT_EQ(res[0], 6);
+	EXPECT_EQ(res[1], 7);
+	EXPECT_EQ(res[2], 8);
 }
 
 TEST(TDynamicVector, can_subtract_scalar_from_vector)
 {
-  ADD_FAILURE();
+	TDynamicVector<int> v(3);
+	v[0] = 1; v[1] = 2; v[2] = 3;
+	TDynamicVector<int> res(3);
+	res = v - 5;
+	EXPECT_EQ(res[0], -4);
+	EXPECT_EQ(res[1], -3);
+	EXPECT_EQ(res[2], -2);
 }
 
 TEST(TDynamicVector, can_multiply_scalar_by_vector)
 {
-  ADD_FAILURE();
+	TDynamicVector<int> v(3);
+	v[0] = 1; v[1] = 2; v[2] = 3;
+	TDynamicVector<int> res(3);
+	res = v * 5;
+	EXPECT_EQ(res[0], 5);
+	EXPECT_EQ(res[1], 10);
+	EXPECT_EQ(res[2], 15);
 }
 
 TEST(TDynamicVector, can_add_vectors_with_equal_size)
 {
-  ADD_FAILURE();
+	TDynamicVector<int> v(3), v1(3), res(3);
+	v[0] = 1; v[1] = 2; v[2] = 3;
+	v1[0] = 4; v1[1] = 5; v1[2] = 6;
+	res = v + v1;
+	EXPECT_EQ(res[0], 5);
+	EXPECT_EQ(res[1], 7);
+	EXPECT_EQ(res[2], 9);
 }
 
 TEST(TDynamicVector, cant_add_vectors_with_not_equal_size)
 {
-  ADD_FAILURE();
+	TDynamicVector<int> v(3), v1(4);
+	v[0] = 1; v[1] = 2; v[2] = 3;
+	v1[0] = 4; v1[1] = 5; v1[2] = 6; v1[3] = 7;
+	ASSERT_ANY_THROW(v + v1)
 }
 
 TEST(TDynamicVector, can_subtract_vectors_with_equal_size)
 {
-  ADD_FAILURE();
+	TDynamicVector<int> v(3), v1(3), res(3);
+	v[0] = 1; v[1] = 2; v[2] = 3;
+	v1[0] = 4; v1[1] = 5; v1[2] = 6;
+	res = v1 - v;
+	EXPECT_EQ(res[0], 3);
+	EXPECT_EQ(res[1], 3);
+	EXPECT_EQ(res[2], 3);
 }
 
 TEST(TDynamicVector, cant_subtract_vectors_with_not_equal_size)
 {
-  ADD_FAILURE();
+	TDynamicVector<int> v(3), v1(4);
+	v[0] = 1; v[1] = 2; v[2] = 3;
+	v1[0] = 4; v1[1] = 5; v1[2] = 6; v1[3] = 7;
+	ASSERT_ANY_THROW(v - v1)
 }
 
 TEST(TDynamicVector, can_multiply_vectors_with_equal_size)
 {
-  ADD_FAILURE();
+	TDynamicVector<int> v(3), v1(3);
+	int res;
+	v[0] = 1; v[1] = 2; v[2] = 3;
+	v1[0] = 4; v1[1] = 5; v1[2] = 6;
+	res = v*v1;
+	EXPECT_EQ(32, res);
 }
 
 TEST(TDynamicVector, cant_multiply_vectors_with_not_equal_size)
 {
-  ADD_FAILURE();
+	TDynamicVector<int> v(3), v1(4);
+	v[0] = 1; v[1] = 2; v[2] = 3;
+	v1[0] = 4; v1[1] = 5; v1[2] = 6; v1[3] = 7;
+	ASSERT_ANY_THROW(v * v1)
 }
 
